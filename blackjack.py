@@ -3,6 +3,7 @@ import random
 import json
 import os
 
+## fem un canvi
 
 puntuacio = 0
 asos = 0
