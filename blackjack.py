@@ -179,7 +179,7 @@ def plantarse():
     boto_plantarse.config(state="disabled")
     boto_carta.config(state="disabled")
 
-    finestra_mare.after(2150, finestra_mare.destroy)
+    finestra_mare.after(2000, finestra_mare.destroy)
 
 
 def plantarse2():
