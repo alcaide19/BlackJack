@@ -3,9 +3,6 @@ import random
 import json
 import os
 
-## fem un canvi
-## guim
-
 puntuacio = 0
 asos = 0
 posicio_x = 150
