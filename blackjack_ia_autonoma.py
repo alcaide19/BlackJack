@@ -629,10 +629,7 @@ def iniciar_sessio():
         command=validar_sessio
     )
 
-    boto_entrar.place(
-        x=155,
-        y=290
-    )
+    boto_entrar.place(x=155,y=290)
 
     # ---------- BOTÓ CREAR COMPTE ----------
     boto_crear = tk.Button(
@@ -642,10 +639,7 @@ def iniciar_sessio():
         command=crear_compte
     )
 
-    boto_crear.place(
-        x=250,
-        y=290
-    )
+    boto_crear.place(x=250,y=290)
 
 
 # ---------- FINESTRA PRINCIPAL ----------
@@ -673,12 +667,7 @@ fons = tk.PhotoImage(
     file="fondo_blackjack.png"
 )
 
-canvas.create_image(
-    0,
-    0,
-    image=fons,
-    anchor="nw"
-)
+canvas.create_image(0,0,image=fons,anchor="nw")
 
 
 # ---------- SALDO ----------
@@ -688,12 +677,7 @@ saldo = tk.Label(
     font=("Arial", 14, "bold")
 )
 
-canvas.create_window(
-    625,
-    100,
-    window=saldo
-)
-
+canvas.create_window(625,100,window=saldo)
 
 # ---------- PUNTUACIÓ JUGADOR ----------
 puntos = tk.Label(
@@ -702,12 +686,7 @@ puntos = tk.Label(
     font=("Arial", 14, "bold")
 )
 
-canvas.create_window(
-    625,
-    150,
-    window=puntos
-)
-
+canvas.create_window(625,150,window=puntos)
 
 # ---------- PUNTUACIÓ RIVAL ----------
 rival = tk.Label(
@@ -716,11 +695,7 @@ rival = tk.Label(
     font=("Arial", 14, "bold")
 )
 
-canvas.create_window(
-    625,
-    200,
-    window=rival
-)
+canvas.create_window(625,200,window=rival)
 
 
 # ---------- ESTAT ----------
@@ -730,86 +705,80 @@ estat = tk.Label(
     font=("Arial", 14, "bold")
 )
 
-canvas.create_window(
-    625,
-    250,
-    window=estat
-)
+canvas.create_window(625,250,window=estat)
 
 
 cartas_reiniciadas = []
 
-
-# ---------- CARREGAR CARTES ----------
 cartas = [
-
+    
+    #-------------------2----------------------#
     (tk.PhotoImage(file="2cor.png"), 2, "2"),
     (tk.PhotoImage(file="2picas.png"), 2, "2"),
     (tk.PhotoImage(file="2rombos.png"), 2, "2"),
     (tk.PhotoImage(file="2trebol.png"), 2, "2"),
-
+    #-------------------3----------------------#
     (tk.PhotoImage(file="3cor.png"), 3, "3"),
     (tk.PhotoImage(file="3picas.png"), 3, "3"),
     (tk.PhotoImage(file="3rombos.png"), 3, "3"),
     (tk.PhotoImage(file="3trebol.png"), 3, "3"),
-
+    #-------------------4----------------------#
     (tk.PhotoImage(file="4cor.png"), 4, "4"),
     (tk.PhotoImage(file="4picas.png"), 4, "4"),
     (tk.PhotoImage(file="4rombos.png"), 4, "4"),
     (tk.PhotoImage(file="4trebol.png"), 4, "4"),
-
+    #-------------------5----------------------#
     (tk.PhotoImage(file="5cor.png"), 5, "5"),
     (tk.PhotoImage(file="5picas.png"), 5, "5"),
     (tk.PhotoImage(file="5rombos.png"), 5, "5"),
     (tk.PhotoImage(file="5trebol.png"), 5, "5"),
-
+    #-------------------6----------------------#
     (tk.PhotoImage(file="6cor.png"), 6, "6"),
     (tk.PhotoImage(file="6picas.png"), 6, "6"),
     (tk.PhotoImage(file="6rombos.png"), 6, "6"),
     (tk.PhotoImage(file="6trebol.png"), 6, "6"),
-
+    #-------------------7----------------------#
     (tk.PhotoImage(file="7cor.png"), 7, "7"),
     (tk.PhotoImage(file="7picas.png"), 7, "7"),
     (tk.PhotoImage(file="7rombos.png"), 7, "7"),
     (tk.PhotoImage(file="7trebol.png"), 7, "7"),
-
+    #-------------------8---------------------#
     (tk.PhotoImage(file="8cor.png"), 8, "8"),
     (tk.PhotoImage(file="8picas.png"), 8, "8"),
     (tk.PhotoImage(file="8rombos.png"), 8, "8"),
     (tk.PhotoImage(file="8trebol.png"), 8, "8"),
-
+    #--------------------9---------------------#
     (tk.PhotoImage(file="9cor.png"), 9, "9"),
     (tk.PhotoImage(file="9picas.png"), 9, "9"),
     (tk.PhotoImage(file="9rombos.png"), 9, "9"),
     (tk.PhotoImage(file="9trebol.png"), 9, "9"),
-
+    #--------------------10---------------------#
     (tk.PhotoImage(file="10cor.png"), 10, "10"),
     (tk.PhotoImage(file="10picas.png"), 10, "10"),
     (tk.PhotoImage(file="10rombos.png"), 10, "10"),
     (tk.PhotoImage(file="10trebol.png"), 10, "10"),
-
+    #-------------------J----------------------#
     (tk.PhotoImage(file="Jcor.png"), 10, "J"),
     (tk.PhotoImage(file="Jpicas.png"), 10, "J"),
     (tk.PhotoImage(file="Jrombos.png"), 10, "J"),
     (tk.PhotoImage(file="Jtrebol.png"), 10, "J"),
-
+    #--------------------Q----------------------#
     (tk.PhotoImage(file="Qcor.png"), 10, "Q"),
     (tk.PhotoImage(file="Qpicas.png"), 10, "Q"),
     (tk.PhotoImage(file="Qrombos.png"), 10, "Q"),
     (tk.PhotoImage(file="Qtrebol.png"), 10, "Q"),
-
+    #-------------------K------------------------#
     (tk.PhotoImage(file="Kcor.png"), 10, "K"),
     (tk.PhotoImage(file="Kpicas.png"), 10, "K"),
     (tk.PhotoImage(file="Krombos.png"), 10, "K"),
     (tk.PhotoImage(file="Ktrebol.png"), 10, "K"),
-
+    #-----------------------A--------------------#
     (tk.PhotoImage(file="Acor.png"), 11, "A"),
     (tk.PhotoImage(file="Apicas.png"), 11, "A"),
     (tk.PhotoImage(file="Arombos.png"), 11, "A"),
     (tk.PhotoImage(file="Atrebol.png"), 11, "A"),
-
+    #--------------------------------------------#
 ]
-
 
 # ---------- BOTONS ----------
 boto_carta = tk.Button(
@@ -820,7 +789,6 @@ boto_carta = tk.Button(
     state="disabled"
 )
 
-
 boto_plantarse = tk.Button(
     finestra_mare,
     text="Plantar-se",
@@ -828,7 +796,6 @@ boto_plantarse = tk.Button(
     command=plantarse,
     state="disabled"
 )
-
 
 boto_plantarse2 = tk.Button(
     finestra_mare,
@@ -838,7 +805,6 @@ boto_plantarse2 = tk.Button(
     state="disabled"
 )
 
-
 boto_sessio = tk.Button(
     finestra_mare,
     text="Iniciar sessió",
@@ -846,13 +812,11 @@ boto_sessio = tk.Button(
     command=iniciar_sessio
 )
 
-
 text_aposta = tk.Label(
     finestra_mare,
     text="Aposta:",
     font=("Arial", 14, "bold")
 )
-
 
 entrada_aposta = tk.Entry(
     finestra_mare,
@@ -860,7 +824,6 @@ entrada_aposta = tk.Entry(
     width=10,
     state="disabled"
 )
-
 
 boto_apostar = tk.Button(
     finestra_mare,
@@ -872,48 +835,12 @@ boto_apostar = tk.Button(
 
 
 # ---------- COLOCAR BOTONS ----------
-canvas.create_window(
-    400,
-    900,
-    window=boto_carta
-)
+canvas.create_window(400,900,window=boto_carta)
+canvas.create_window(850,900,window=boto_plantarse)
+canvas.create_window(850,850,window=boto_plantarse2)
+canvas.create_window(625,725,window=boto_sessio)
+canvas.create_window(500,980,window=text_aposta)
+canvas.create_window(625,980,window=entrada_aposta)
+canvas.create_window(780,980,window=boto_apostar)
 
-canvas.create_window(
-    850,
-    900,
-    window=boto_plantarse
-)
-
-canvas.create_window(
-    850,
-    850,
-    window=boto_plantarse2
-)
-
-canvas.create_window(
-    625,
-    725,
-    window=boto_sessio
-)
-
-canvas.create_window(
-    500,
-    980,
-    window=text_aposta
-)
-
-canvas.create_window(
-    625,
-    980,
-    window=entrada_aposta
-)
-
-canvas.create_window(
-    780,
-    980,
-    window=boto_apostar
-)
-
-
-# ---------- EXECUTAR PROGRAMA ----------
 finestra_mare.mainloop()
