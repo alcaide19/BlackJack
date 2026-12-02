@@ -499,3 +499,5 @@ canvas.create_window(625, 980, window=entrada_aposta)
 canvas.create_window(780, 980, window=boto_apostar)
 
 finestra_mare.mainloop()
+
+##
