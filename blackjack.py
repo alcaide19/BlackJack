@@ -3,9 +3,6 @@ import random
 import json
 import os
 
-## fem un canvi
-## guim
-
 puntuacio = 0
 asos = 0
 posicio_x = 150
@@ -179,7 +176,7 @@ def plantarse():
     boto_plantarse.config(state="disabled")
     boto_carta.config(state="disabled")
 
-    finestra_mare.after(2150, finestra_mare.destroy)
+    finestra_mare.after(2000, finestra_mare.destroy)
 
 
 def plantarse2():
@@ -502,3 +499,5 @@ canvas.create_window(625, 980, window=entrada_aposta)
 canvas.create_window(780, 980, window=boto_apostar)
 
 finestra_mare.mainloop()
+
+##
