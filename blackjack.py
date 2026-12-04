@@ -21,7 +21,7 @@ ronda_activa = False
 
 # ---------- USUARIS ----------
 fitxer_puntuacions = "puntuacions.json"
-usuaris = {"iker": 1000, "guim": 1000}
+usuaris = {"iker": 1000, "guim": 1000, "kai": 1000, "mario": 1000, "angel": 1000, "sergi": 1000}
 usuari_actual = None
 
 if os.path.exists(fitxer_puntuacions):
