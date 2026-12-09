@@ -49,9 +49,6 @@ def api_register(app, name, passw):
         return False
 
 
-## fem un canvi
-## CANVI guim
-
 puntuacio = 0
 asos = 0
 posicio_x = 150
