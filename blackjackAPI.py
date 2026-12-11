@@ -79,7 +79,9 @@ if os.path.exists(fitxer_puntuacions):
 
 
 def guardar_puntuacio():
+
     if usuari_actual is not None:
+
         usuaris[usuari_actual] = saldo_total
 
         with open(fitxer_puntuacions, "w") as fitxer:
@@ -87,6 +89,7 @@ def guardar_puntuacio():
 
 
 def finalitzar_ronda(resultat):
+
     global saldo_total, aposta, ronda_activa
 
     if not ronda_activa:
@@ -116,6 +119,7 @@ def finalitzar_ronda(resultat):
 
 
 def apostar():
+
     global saldo_total, aposta, ronda_activa
 
     try:
@@ -150,6 +154,7 @@ def apostar():
 
 
 def demanar():
+
     global puntuacio, asos, posicio_x
     global puntuacio_rival, asos_rival
 
@@ -191,19 +196,27 @@ def demanar():
 
     # ---------- COMPROVAR RESULTAT ----------
     if puntuacio > 21:
+
         puntos.config(text=f"Puntuació: {puntuacio} - T'has passat!")
+
         boto_carta.config(state="disabled")
         boto_plantarse.config(state="disabled")
+
         finalitzar_ronda("perd")
 
     elif puntuacio_rival > 21:
+
         rival.config(text=f"Rival: {puntuacio_rival} - Es passa, guanyes!")
+
         boto_carta.config(state="disabled")
         boto_plantarse.config(state="disabled")
+
         finalitzar_ronda("guanya")
 
     elif puntuacio == 21:
+
         puntos.config(text="Puntuació: 21 - BlackJack!")
+
         boto_carta.config(state="disabled")
         boto_plantarse.config(state="disabled")
 
@@ -214,6 +227,7 @@ def demanar():
 
 
 def plantarse():
+
     canvas_plantarse = tk.Label(
         finestra_mare,
         text="Plantado",
@@ -233,14 +247,17 @@ def plantarse2():
     if ronda_activa:
 
         if puntuacio <= 21 and puntuacio < puntuacio_rival <= 21:
+
             puntos.config(text=f"Puntuació: {puntuacio} - Has perdut!")
             finalitzar_ronda("perd")
 
         elif puntuacio_rival <= 21 and puntuacio_rival < puntuacio <= 21:
+
             puntos.config(text=f"Puntuació: {puntuacio} - Has guanyat!")
             finalitzar_ronda("guanya")
 
         else:
+
             puntos.config(text=f"Puntuació: {puntuacio} - Empat")
             finalitzar_ronda("empat")
 
@@ -252,6 +269,7 @@ def plantarse2():
 
 
 def reiniciar_ronda():
+
     global puntuacio, asos, posicio_x
     global puntuacio_rival, asos_rival, posicio_x_rival
 
@@ -272,16 +290,19 @@ def reiniciar_ronda():
     boto_plantarse2.config(state="normal")
 
     if saldo_total <= 0:
+
         estat.config(text="T'has quedat sense saldo!")
 
     else:
+
         boto_apostar.config(state="normal")
         entrada_aposta.config(state="normal")
         entrada_aposta.delete(0, tk.END)
+
         estat.config(text="Fes la teva aposta per començar")
 
 
-# ---------- INICIAR SESSIÓ ----------
+# ---------- INICIAR SESSIÓ I CREAR COMPTE ----------
 def iniciar_sessio():
 
     finestra_sessio = tk.Toplevel(finestra_mare)
@@ -323,7 +344,7 @@ def iniciar_sessio():
     entrada_contrasenya.place(x=180, y=230)
 
     missatge_login = tk.Label(finestra_sessio, text="")
-    missatge_login.place(x=150, y=340)
+    missatge_login.place(x=100, y=340)
 
     def validar_sessio():
 
@@ -332,12 +353,14 @@ def iniciar_sessio():
         nom = entrada_usuari.get().strip().lower()
         contrasenya = entrada_contrasenya.get()
 
+        if nom == "" or contrasenya == "":
+            missatge_login.config(text="Omple tots els camps")
+            return
+
         if api_login("blackjack", nom, contrasenya):
 
-            # Login correcte
             usuari_actual = nom
 
-            # Recuperar pressupost guardat
             saldo_total = usuaris.get(nom, 1000)
 
             saldo.config(text=f"Pressupost: {saldo_total}")
@@ -351,7 +374,41 @@ def iniciar_sessio():
             finestra_sessio.destroy()
 
         else:
+
             missatge_login.config(text="Usuari o contrasenya incorrectes")
+
+    def crear_compte():
+
+        global saldo_total, usuari_actual
+
+        nom = entrada_usuari.get().strip().lower()
+        contrasenya = entrada_contrasenya.get()
+
+        if nom == "" or contrasenya == "":
+            missatge_login.config(text="Omple tots els camps")
+            return
+
+        if api_register("blackjack", nom, contrasenya):
+
+            usuari_actual = nom
+
+            saldo_total = 1000
+
+            usuaris[nom] = saldo_total
+
+            guardar_puntuacio()
+
+            saldo.config(text=f"Pressupost: {saldo_total}")
+
+            estat.config(text=f"Compte creat! Benvingut, {nom}!")
+
+            boto_sessio.config(state="disabled")
+
+            finestra_sessio.destroy()
+
+        else:
+
+            missatge_login.config(text="No s'ha pogut crear el compte")
 
     boto_entrar = tk.Button(
         finestra_sessio,
@@ -360,7 +417,16 @@ def iniciar_sessio():
         command=validar_sessio
     )
 
-    boto_entrar.place(x=220, y=290)
+    boto_entrar.place(x=160, y=290)
+
+    boto_crear = tk.Button(
+        finestra_sessio,
+        text="Crear compte",
+        font=("Arial", 12, "bold"),
+        command=crear_compte
+    )
+
+    boto_crear.place(x=250, y=290)
 
 
 # ---------- FINESTRA PRINCIPAL ----------
