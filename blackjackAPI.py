@@ -1,4 +1,3 @@
-
 import tkinter as tk
 import random
 import json
@@ -64,6 +63,7 @@ posicio_x_rival = 150
 saldo_total = 1000
 aposta = 0
 ronda_activa = False
+baraja = []
 
 # ---------- USUARIS ----------
 fitxer_puntuacions = "puntuacions.json"
@@ -120,7 +120,7 @@ def finalitzar_ronda(resultat):
 
 def apostar():
 
-    global saldo_total, aposta, ronda_activa
+    global saldo_total, aposta, ronda_activa, baraja
 
     try:
         quantitat = int(entrada_aposta.get())
@@ -141,6 +141,10 @@ def apostar():
     saldo_total -= aposta
     ronda_activa = True
 
+    # Crear i barrejar una baralla nova per a cada ronda
+    baraja = cartas.copy()
+    random.shuffle(baraja)
+
     saldo.config(text=f"Pressupost: {saldo_total}")
 
     guardar_puntuacio()
@@ -156,12 +160,26 @@ def apostar():
 def demanar():
 
     global puntuacio, asos, posicio_x
-    global puntuacio_rival, asos_rival
+    global puntuacio_rival, asos_rival, baraja
+
+    # Comprovar que queden cartes per repartir al jugador i al rival
+    if len(baraja) < 2:
+        estat.config(text="No queden prou cartes a la baralla")
+        boto_carta.config(state="disabled")
+        boto_plantarse.config(state="disabled")
+
+        if puntuacio > puntuacio_rival:
+            finalitzar_ronda("guanya")
+        elif puntuacio < puntuacio_rival:
+            finalitzar_ronda("perd")
+        else:
+            finalitzar_ronda("empat")
+        return
 
     # ---------- JUGADOR ----------
-    imatge, valor, figura = random.choice(cartas)
-
-    print(cartas)
+    carta = random.choice(baraja)
+    baraja.remove(carta)
+    imatge, valor, figura = carta
 
     canvas.create_image(posicio_x, 800, image=imatge, tags="cartas")
 
@@ -177,7 +195,9 @@ def demanar():
     puntos.config(text=f"Puntuació: {puntuacio}")
 
     # ---------- CROUPIER (RIVAL) ----------
-    imatge_r, valor_r, figura_r = random.choice(cartas)
+    carta_r = random.choice(baraja)
+    baraja.remove(carta_r)
+    imatge_r, valor_r, figura_r = carta_r
 
     canvas.create_image(1250 - posicio_x, 800, image=imatge_r, tags="cartas")
 
